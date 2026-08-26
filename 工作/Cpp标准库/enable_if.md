@@ -76,4 +76,3 @@ public:
     SmartPtr(T, std::enable_if_t<!std::is_pointer_v<T>>* = nullptr) = delete;
 };
 ```
-

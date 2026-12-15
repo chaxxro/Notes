@@ -283,11 +283,11 @@ void process_abbreviated(Integral auto value) {
 }
 ```
 
-这四种形式都在声明模板接口的约束。约束不满足时，函数不是可行候选；与 `enable_if` 相比，代码可以更直接地表达“模板要求什么”。
+这四种形式都在声明模板接口的约束。约束不满足时，函数不是可行候选；与 `enable_if` 相比，代码可以更直接地表达“模板要求什么”
 
 ## `requires` 子句与 requires-expression
 
-`requires` 有两个容易混淆但用途不同的角色。
+`requires` 有两个容易混淆但用途不同的角色
 
 ### requires 子句：把约束附加到声明
 
@@ -330,7 +330,7 @@ void execute(T& value) {
 }
 ```
 
-requires-expression 中的表达式只用于检查合法性，不会真的执行。
+requires-expression 中的表达式只用于检查合法性，不会真的执行
 
 ## requires-expression 中的四类 requirement
 

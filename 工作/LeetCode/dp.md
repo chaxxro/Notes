@@ -507,3 +507,51 @@ dp[i][r] = dp[j][r] + 1
 [题目](https://leetcode.com/problems/find-the-maximum-length-of-valid-subsequence-ii/description/?envType=daily-question&envId=2025-07-17)
 
 [分析](https://www.youtube.com/watch?v=Ax9MdeFDfXk)
+
+## lc3882
+
+```cpp
+/*
+错误思路：
+定义 dp[i][j] 为到达 (i, j) 的最小路径异或值：
+
+dp[i][j] = min(
+    dp[i - 1][j] ^ grid[i][j],
+    dp[i][j - 1] ^ grid[i][j]
+)
+
+这个转移不成立，因为异或不保持大小关系：
+a < b 不能推出 (a ^ x) < (b ^ x)
+
+反例：
+grid = [[26,24,3],[2,22,17]]
+
+到达值为 22 的格子时，有两个可达异或状态：
+26 ^ 2  ^ 22 = 14
+26 ^ 24 ^ 22 = 20
+
+虽然 14 < 20，但继续异或终点 17 后：
+14 ^ 17 = 31
+20 ^ 17 = 5
+
+因此，只保存局部最小值 14，会丢失最终最优答案 5。
+
+正确状态：
+dp[i][j][x] 表示是否存在一条到达 (i, j)，且路径异或值为 x 的路径。
+
+由于 0 <= grid[i][j] <= 1023，所有路径异或值也都在 [0, 1023]。
+
+状态转移：
+dp[i][j][x ^ grid[i][j]] |= dp[i - 1][j][x]
+dp[i][j][x ^ grid[i][j]] |= dp[i][j - 1][x]
+
+可以使用滚动数组，将空间复杂度从 O(n * m * 1024) 优化为 O(m * 1024)。
+
+总结：
+压缩 DP 状态之前，需要证明被丢弃的状态不可能在后续转移中反超。
+加法满足 a < b => a + x < b + x，而异或不满足这个性质，
+所以本题必须保留所有可达异或值，不能只保存最小值。
+*/
+```
+
+[题目](https://leetcode.com/problems/minimum-xor-path-in-a-grid/description/)

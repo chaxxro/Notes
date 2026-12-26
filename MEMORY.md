@@ -26,9 +26,9 @@
 - 合并文档统一以文件名作为唯一一级标题，其余标题整体下移。
 - `可调用对象与函数包装.md` 已新增“可调用对象”、`std::invoke` 和编译期判断基础；Lambda、bind、function 原章节目前主要完成分析，尚未整体订正。
 
-## 当前进度：线程与异步任务
+## 当前进度：并发与内存模型
 
-当前核心文件：`工作/Cpp标准库/线程与异步任务.md`。
+当前核心文件：`工作/Cpp标准库/atomic.md` 与 `工作/Cpp/内存模型和内存序.md`。
 
 `thread` 章节已完成：
 
@@ -46,11 +46,17 @@
 
 `工作/Cpp标准库/互斥量与锁管理.md` 已完成整体重构：订正 mutex 重入和错误解锁的未定义行为、try_lock 虚假失败及同步关系；补充 timed/shared mutex、多锁加锁；将重复章节合并为“锁管理器”，系统整理 lock_guard、unique_lock、shared_lock、scoped_lock 和锁标签；补充 call_once 异常重试与同步语义；重写 condition_variable 的谓词、虚假唤醒、丢失通知、限时等待和 notify_all_at_thread_exit。主要完整示例已通过 C++17 严格编译检查。
 
+`工作/Cpp标准库/类型特征与类型信息.md` 已按“编译期类型特征”和“运行时类型信息”两条主线整体重构。已订正 `<type_traits>`、严格类型比较、类型变换、decay、invoke_result、typeid 动态类型、type_info 引用语义及 bad_typeid/bad_cast；移除 result_of 和固定实现输出，新增 type_index。代表性示例已通过 C++17 严格编译检查。
+
+`工作/Cpp标准库/atomic.md` 已完成整体重构：明确原子性与线程安全边界，订正支持类型、初始化版本差异、lock-free、CAS、`atomic_flag` 和 fence 语义；补充合法内存序、原子指针、C++20 `wait/notify`、`atomic_ref`、智能指针特化，以及多变量一致性、ABA 和安全内存回收限制。C++17 代表性示例和 C++20 `wait/notify` 示例已通过 Apple Clang 16 严格编译运行；当前 Xcode libc++ 的特性宏显示不支持 `atomic_ref` 和智能指针 atomic 特化，因此这两部分未能在本机编译验证。文档已链接 `工作/Cpp/内存模型和内存序.md`。
+
+`工作/Cpp/内存模型和内存序.md` 已按语言规则优先的主线整体重构：区分硬件直觉与 C++ 抽象机，系统整理 data race、sequenced-before、modification order、coherence、synchronizes-with、release sequence 和 happens-before；重写 relaxed、release/acquire、consume、seq_cst 与 fence，补充内存序选择方法，并建立返回 `atomic.md` 的链接。代表性完整示例均通过 Apple Clang 16、C++17、`-pthread -Wall -Wextra -Wpedantic -Werror` 编译运行；数据竞争反例仅编译未运行。
+
 ## 建议继续顺序
 
-1. 回头逐段复核 `std::future`、`std::promise` 和 `std::packaged_task` 的旧正文；
-2. `atomic.md` 与 C++ 内存模型；
-3. 此前暂缓的 Acq-Rel 循环队列。
+1. 按章节逐点复习 `工作/Cpp/内存模型和内存序.md`，重点推导 happens-before 和各示例允许的结果；
+2. 完成内存模型复习后，重新验证此前暂缓的 Acq-Rel 循环队列；
+3. 回看其他标准库遗留问题。
 
 ## 仍需回看的旧问题
 
